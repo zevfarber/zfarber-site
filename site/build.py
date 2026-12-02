@@ -465,7 +465,7 @@ f_ += actions('Next', 'Book clubs', ('Book a video meeting', 'contact.html'), [(
 pages['fiction.html'] = ('Fiction · Zev Farber', f_)
 
 # ---------- BOOKS ----------
-bk = page_header('Books', 'Books and <em>other projects</em>', 'Biblical history and Jewish law; thrillers (as Z.&nbsp;I.&nbsp;Farber) and a children’s fantasy novel; a course on editing; Lectorium, a reading app in beta; and Painted Wolf, a press for classic adventure fiction.', photo='books')
+bk = page_header('Books', 'Books and <em>other projects</em>', 'Biblical history and Jewish law; thrillers (as Z.&nbsp;I.&nbsp;Farber) and a children’s fantasy novel; a course on editing; Lectorium, a reading app in beta; and Painted Wolf Publishing, featuring the Adventure Classics series.', photo='books')
 def book(href, img, title, meta, verb='Buy', extra='', notes=''):
     t = f'<a href="{href}">{title}</a>' if href else title
     cov = cover(href, img, title) if img and href else (f'<div class="cover tile soon"><small>{esc(extra or "Forthcoming")}</small></div>' if not img else f'<div class="cover"><img src="img/{img}" alt="{esc(title)}"></div>')
