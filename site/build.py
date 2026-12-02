@@ -34,6 +34,7 @@ LINKS = {
     'judah': 'https://www.amazon.com/dp/0884143473',
     'brain': 'https://www.amazon.com/dp/1592644066',
     'organ': 'https://www.amazon.com/dp/1592644074',
+    'lilac': 'https://www.amazon.com/dp/B0HT9BFLH7',
     'two_wrongs': 'https://www.amazon.com/dp/B0BFJDSZH5',
     'doing': 'https://www.amazon.com/dp/B0CQW157D3',
     'airplane': 'https://www.amazon.com/dp/B0DFMWHQ78',
@@ -52,7 +53,7 @@ DESCS = {
     'halakha.html': 'Zev Farber on halakha: medical ethics, women, LGBTQ, conversion, and responsa.',
     'israel.html': "Zev Farber's commentary on Israel at the Times of Israel, 2011 to the present.",
     'religion.html': 'Zev Farber on religion in general: synergistic religion, Prisma, and the YouTube channel.',
-    'fiction.html': 'Novels and stories by Z. I. Farber.',
+    'fiction.html': 'Novels and stories by Z. I. Farber, and Lilac and the Witch of Trollham, a children’s novel by Zev Farber.',
     'books.html': 'Books by Zev I. Farber and Z. I. Farber, a course on editing, and Lectorium.',
     'speaking.html': 'Lectures, courses, and scholar-in-residence weekends with Rabbi Dr. Zev Farber.',
     'consulting.html': 'Private conversations on religious and theological questions with Rabbi Dr. Zev Farber.',
@@ -194,7 +195,8 @@ SHELF = f'''<section class="band band-2 shelf"><div class="wrap">
       {cover(LINKS['brain'], 'cover-brain.jpg', 'Halakhic Realities: Brain Death')}
       {cover(LINKS['organ'], 'cover-organ.jpg', 'Halakhic Realities: Organ Donation')}
     </div></div>
-    <div class="group"><div class="label">Fiction · Z. I. Farber</div><div class="covers">
+    <div class="group"><div class="label">Fiction</div><div class="covers">
+      {cover(LINKS['lilac'], 'cover-lilac.jpg', 'Lilac and the Witch of Trollham')}
       {cover(LINKS['two_wrongs'], 'cover-twowrongs.jpg', 'Two Wrongs')}
       {cover(LINKS['doing'], 'cover-doing.jpg', 'Doing What It Takes')}
       {cover(LINKS['airplane'], 'cover-airplane.jpg', 'The Airplane Predator')}
@@ -442,9 +444,9 @@ r += actions('Next', 'Watch, join, or talk it through', ('Watch the channel', LI
 pages['religion.html'] = ('Religion · Zev Farber', r)
 
 # ---------- FICTION ----------
-f_ = page_header('Z. I. Farber', 'Fiction', photo='about', box='<figure class="side-img"><img src="img/typewriter.jpg" alt=""></figure>')
+f_ = page_header('Novels and stories', 'Fiction', photo='about', box='<figure class="side-img"><img src="img/typewriter.jpg" alt=""></figure>')
 fic_items = parse('fiction-2')
-FIC_COVERS = {'Two Wrongs': 'cover-twowrongs.jpg', 'Doing What It Takes': 'cover-doing.jpg', 'The Airplane Predator': 'cover-airplane.jpg'}
+FIC_COVERS = {'Lilac and the Witch of Trollham': 'cover-lilac.jpg', 'Two Wrongs': 'cover-twowrongs.jpg', 'Doing What It Takes': 'cover-doing.jpg', 'The Airplane Predator': 'cover-airplane.jpg'}
 f_ += '<section class="band"><div class="wrap"><div class="fiction">'
 cur = None
 for it in fic_items:
@@ -460,10 +462,10 @@ if cur: f_ += '</div></article>'
 f_ += '</div></div></section>'
 f_ += actions('Next', 'Book clubs', ('Book a video meeting', 'contact.html'), [('All books', 'books.html')],
               note='Video meetings with book clubs. Discussion material for clubs available upon request.')
-pages['fiction.html'] = ('Fiction · Z. I. Farber', f_)
+pages['fiction.html'] = ('Fiction · Zev Farber', f_)
 
 # ---------- BOOKS ----------
-bk = page_header('Books', 'Books and <em>other projects</em>', 'Biblical history and Jewish law under my own name; fiction as Z.&nbsp;I.&nbsp;Farber; a course on editing; Lectorium, a reading app in beta; and Painted Wolf, a press for classic adventure fiction.', photo='books')
+bk = page_header('Books', 'Books and <em>other projects</em>', 'Biblical history and Jewish law under my own name; novels as Z.&nbsp;I.&nbsp;Farber and a children’s novel as Zev Farber; a course on editing; Lectorium, a reading app in beta; and Painted Wolf, a press for classic adventure fiction.', photo='books')
 def book(href, img, title, meta, verb='Buy', extra='', notes=''):
     t = f'<a href="{href}">{title}</a>' if href else title
     cov = cover(href, img, title) if img and href else (f'<div class="cover tile soon"><small>{esc(extra or "Forthcoming")}</small></div>' if not img else f'<div class="cover"><img src="img/{img}" alt="{esc(title)}"></div>')
@@ -499,10 +501,11 @@ bk += paper(
         book(LINKS['homosexuality'], 'cover-homosexuality.jpg', 'Homosexual Relationships and Orthodox Judaism', 'Painted Wolf · 2026 · paperback, hardcover, and Kindle') +
         book(LINKS['brain'], 'cover-brain.jpg', 'Halakhic Realities: Collected Essays on Brain Death', 'Maggid · 2015 · editor', notes=reviewed([('Canadian Jewish News', 'Lockshin', 'https://thecjn.ca/arts/books-and-authors/book-debates-halachic-debate-brain-death/')])) +
         book(LINKS['organ'], 'cover-organ.jpg', 'Halakhic Realities: Collected Essays on Organ Donation', 'Maggid · 2017 · editor', notes=reviewed([('Canadian Jewish News', 'Lockshin', 'https://thecjn.ca/arts-culture/can-jews-donate-organs-second-volume-orthodox-rabbis/'), ('JUF News', 'Winberg', '')])) + '</div>'),
-    section('Fiction', 'As Z. I. Farber', '<div class="books">' +
-        book(LINKS['two_wrongs'], 'cover-twowrongs.jpg', 'Two Wrongs', 'Novel · paperback and Kindle') +
-        book(LINKS['doing'], 'cover-doing.jpg', 'Doing What It Takes', 'Novel · paperback and Kindle') +
-        book(LINKS['airplane'], 'cover-airplane.jpg', 'The Airplane Predator', 'Short story · Kindle') + '</div>', '<p><a href="fiction.html">Descriptions →</a></p>'),
+    section('Fiction', 'Novels and stories', '<div class="books">' +
+        book(LINKS['lilac'], 'cover-lilac.jpg', 'Lilac and the Witch of Trollham', 'Children’s novel · as Zev Farber · 2026 · paperback, hardcover, and Kindle') +
+        book(LINKS['two_wrongs'], 'cover-twowrongs.jpg', 'Two Wrongs', 'Novel · as Z. I. Farber · paperback and Kindle') +
+        book(LINKS['doing'], 'cover-doing.jpg', 'Doing What It Takes', 'Novel · as Z. I. Farber · paperback and Kindle') +
+        book(LINKS['airplane'], 'cover-airplane.jpg', 'The Airplane Predator', 'Short story · as Z. I. Farber · Kindle') + '</div>', '<p><a href="fiction.html">Descriptions →</a></p>'),
     section('Also', 'A course, an app, and a press', '<div class="books">' +
         f'<article class="book"><a class="cover tile pw" href="{LINKS["udemy"]}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),url(img/udemy.jpg)"><small>Course</small>Developmental Editing</a><div><h3><a href="{LINKS["udemy"]}">Developmental Editing: How to Find the Narrative Arc</a></h3><div class="meta">Udemy · video course</div><p>Developmental editing for editors and writers, mainly for non-fiction.</p><a class="btn small" href="{LINKS["udemy"]}">Buy on Udemy</a></div></article>' +
         f'<article class="book"><span class="cover tile pw" style="background-image:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 45%,rgba(20,22,30,.25) 100%),url(img/lectorium.jpg)"><small>App · in beta</small>Lectorium</span><div><h3>Lectorium</h3><div class="meta">Reading app · in beta</div><p>Read the world\'s classic myths, stories, and wisdom texts in their original languages, with the apparatus carrying whatever the reader cannot yet.</p></div></article>' +
