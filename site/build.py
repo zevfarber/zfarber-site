@@ -35,7 +35,7 @@ LINKS = {
     'brain': 'https://www.amazon.com/dp/1592644066',
     'organ': 'https://www.amazon.com/dp/1592644074',
     'lilac': 'https://www.amazon.com/dp/B0HT9BFLH7',
-    'lilac_hc': '',  # hardcover: add the Amazon link here; the button appears once it is filled in
+    'lilac_hc': 'https://www.amazon.com/dp/B0HT927JXW',
     'lilac_kindle': 'https://www.amazon.com/dp/B0H69FXFB1',
     'two_wrongs': 'https://www.amazon.com/dp/B0BFJDSZH5',
     'doing': 'https://www.amazon.com/dp/B0CQW157D3',
