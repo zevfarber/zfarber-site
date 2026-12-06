@@ -521,7 +521,7 @@ LILAC_BLURB = 'A children’s fantasy adventure. On the morning of her tenth bir
 lilac_btns = ''.join(f'<a class="btn small{" primary" if i == 0 else ""}" href="{u}">{t}</a> ' for i, (t, u) in enumerate(
     [('Paperback', LINKS['lilac']), ('Hardcover', LINKS['lilac_hc']), ('Kindle', LINKS['lilac_kindle'])]) if u)
 st = page_header('', 'Stories <em>for Kids</em>',
-    'These began as the stories I read to my own six children. Now I share them with my grandchildren, and with anyone else’s.',
+    'Books I’ve written for children, and the classic bedtime stories I read to my own kids, read aloud.',
     photo='books')
 st += paper(
     section('Children’s novel · ages 8–13', 'Lilac and the Witch of Trollham', f'''<div class="fiction">
