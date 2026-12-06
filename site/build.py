@@ -14,7 +14,7 @@ with open(os.path.join(ROOT, 'style.css'), encoding='utf-8') as f:
     CSS = f.read()
 
 NAV = [('about.html', 'About'), ('religion.html', 'Religion'), ('bible.html', 'Bible'), ('halakha.html', 'Halakha'),
-       ('israel.html', 'Israel'), ('fiction.html', 'Fiction')]
+       ('israel.html', 'Israel'), ('fiction.html', 'Fiction'), ('stories.html', 'For Kids')]
 
 SOCIAL = [('LinkedIn', 'https://il.linkedin.com/in/zev-farber-3a9a586b'),
           ('Facebook', 'https://www.facebook.com/Zev.Israel.Farber/'),
@@ -35,6 +35,8 @@ LINKS = {
     'brain': 'https://www.amazon.com/dp/1592644066',
     'organ': 'https://www.amazon.com/dp/1592644074',
     'lilac': 'https://www.amazon.com/dp/B0HT9BFLH7',
+    'lilac_hc': '',  # hardcover: add the Amazon link here; the button appears once it is filled in
+    'lilac_kindle': 'https://www.amazon.com/dp/B0H69FXFB1',
     'two_wrongs': 'https://www.amazon.com/dp/B0BFJDSZH5',
     'doing': 'https://www.amazon.com/dp/B0CQW157D3',
     'airplane': 'https://www.amazon.com/dp/B0DFMWHQ78',
@@ -53,7 +55,8 @@ DESCS = {
     'halakha.html': 'Zev Farber on halakha: medical ethics, women, LGBTQ, conversion, and responsa.',
     'israel.html': "Zev Farber's commentary on Israel at the Times of Israel, 2011 to the present.",
     'religion.html': 'Zev Farber on religion in general: synergistic religion, Prisma, and the YouTube channel.',
-    'fiction.html': 'Novels and stories by Z. I. Farber, and Lilac and the Witch of Trollham, a children’s novel by Zev Farber.',
+    'fiction.html': 'Novels and stories by Z. I. Farber.',
+    'stories.html': 'Stories for kids by Zev Farber: Lilac and the Witch of Trollham, a discussion guide for parents and counselors, and Zevtime Stories read aloud.',
     'books.html': 'Books by Zev I. Farber and Z. I. Farber, a course on editing, and Lectorium.',
     'speaking.html': 'Lectures, courses, and scholar-in-residence weekends with Rabbi Dr. Zev Farber.',
     'consulting.html': 'Private conversations on religious and theological questions with Rabbi Dr. Zev Farber.',
@@ -247,11 +250,11 @@ ATLAS_SIG = f'<a class="sig atlas" href="{LINKS["atlas"]}"><span class="wordmark
 def proj_band(block):
     return f'<section class="band proj-band"><div class="wrap"><div class="projects one">{block}</div></div></section>'
 
-def prow(tile_style, small, name, meta, text, verb_text, verb_href, linked=True):
+def prow(tile_style, small, name, meta, text, verb_text, verb_href, linked=True, extra=''):
     tile = (f'<a class="cover tile pw" href="{verb_href}" {tile_style}><small>{small}</small>{name}</a>' if linked
             else f'<span class="cover tile pw" {tile_style}><small>{small}</small>{name}</span>')
     verb = f'<a class="btn small" href="{verb_href}">{verb_text}</a>' if linked and verb_text else ''
-    return f'<article class="prow">{tile}<div><div class="label">{meta}</div><h3>{name}</h3><p>{text}</p>{verb}</div></article>'
+    return f'<article class="prow">{tile}<div><div class="label">{meta}</div><h3>{name}</h3><p>{text}</p>{verb}{extra}</div></article>'
 
 TILE = lambda img: f'style="background-image:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),url(img/{img})"'
 PROJECTS = f'''<section class="band projects-band"><div class="wrap">
@@ -260,7 +263,7 @@ PROJECTS = f'''<section class="band projects-band"><div class="wrap">
     {prow(TILE('lectorium.jpg'), 'App · in beta', 'Lectorium', 'Reading app · in beta', "Read the world's classic myths, stories, and wisdom texts in their original languages, with the apparatus carrying whatever the reader cannot yet.", '', '', linked=False)}
     {prow(TILE('paintedwolf.jpg'), 'Publisher', 'Painted Wolf Adventure Classics', 'Painted Wolf · publisher', 'Complete works of classic adventure authors, with comprehensive author bio and survey of works, reprinted with easy-to-read modern formatting, beginning with H. Rider Haggard.', 'Browse the series', LINKS['paintedwolf'])}
     {prow(TILE('udemy.jpg'), 'Course', 'Developmental Editing', 'Udemy · video course', 'Developmental editing for editors and writers, mainly for non-fiction.', 'Buy on Udemy', LINKS['udemy'])}
-    {prow(TILE('zevtime.jpg'), 'Podcast', 'Zevtime Stories', 'Spotify · bedtime stories', "I have six kids. I read all of them the same bedtime stories: Oz, Winnie the Pooh, Alice in Wonderland, and other classics. Now my children are older and are having children of their own, so I am doing one more set of reading, for all my grandchildren now and to come, and any other children who wish to listen and enjoy these fun stories the way my kids did.", 'Listen on Spotify', LINKS['zevtime'])}
+    {prow(TILE('zevtime.jpg'), 'Podcast', 'Zevtime Stories', 'Spotify · bedtime stories', "I have six kids. I read all of them the same bedtime stories: Oz, Winnie the Pooh, Alice in Wonderland, and other classics. Now my children are older and are having children of their own, so I am doing one more set of reading, for all my grandchildren now and to come, and any other children who wish to listen and enjoy these fun stories the way my kids did.", 'Listen on Spotify', LINKS['zevtime'], extra=' <a class="more" href="stories.html">Stories for kids →</a>')}
   </div>
 </div></section>'''
 
@@ -459,6 +462,7 @@ for it in fic_items:
     elif it[0] == 'link':
         f_ += f'<a class="btn primary" href="{esc(clean_amazon(it[2]))}">Buy on Amazon</a>'
 if cur: f_ += '</div></article>'
+f_ += '<p class="fic-kids">Looking for my children’s books? <a href="stories.html">They’re here →</a></p>'
 f_ += '</div></div></section>'
 f_ += actions('Next', 'Book clubs', ('Book a video meeting', 'contact.html'), [('All books', 'books.html')],
               note='Video meetings with book clubs. Discussion material for clubs available upon request.')
@@ -511,6 +515,31 @@ bk += paper(
         f'<article class="book"><span class="cover tile pw" style="background-image:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 45%,rgba(20,22,30,.25) 100%),url(img/lectorium.jpg)"><small>App · in beta</small>Lectorium</span><div><h3>Lectorium</h3><div class="meta">Reading app · in beta</div><p>Read the world\'s classic myths, stories, and wisdom texts in their original languages, with the apparatus carrying whatever the reader cannot yet.</p></div></article>' +
         f'<article class="book"><a class="cover tile pw" href="{LINKS["paintedwolf"]}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),url(img/paintedwolf.jpg)"><small>Publisher</small>Painted Wolf</a><div><h3><a href="{LINKS["paintedwolf"]}">Painted Wolf Adventure Classics</a></h3><div class="meta">Painted Wolf · publisher</div><p>Complete works of classic adventure authors, with comprehensive author bio and survey of works, reprinted with easy-to-read modern formatting, beginning with H. Rider Haggard.</p><a class="btn small" href="{LINKS["paintedwolf"]}">Browse the series</a></div></article>' + '</div>'))
 pages['books.html'] = ('Books · Zev Farber', bk)
+
+# ---------- STORIES FOR KIDS ----------
+LILAC_BLURB = 'A children’s fantasy adventure. On the morning of her tenth birthday, Lilac learns that her parents are getting divorced. Her hurt and fury open a portal to Trollham, where once every sixty years, on Witch-Choosing Day, the angriest human child is summoned to duel the dreaded Witch of Trollham. On her way to the Troll King’s castle, Lilac befriends the round, rolling Oog, a sharp-toothed flying caiman, and a beautiful pyxie who sings and dances. Lilac has until sundown to defeat the Witch and force the Troll King to send her back to Earth. If she fails, she’ll be trapped in Trollham forever.'
+lilac_btns = ''.join(f'<a class="btn small{" primary" if i == 0 else ""}" href="{u}">{t}</a> ' for i, (t, u) in enumerate(
+    [('Paperback', LINKS['lilac']), ('Hardcover', LINKS['lilac_hc']), ('Kindle', LINKS['lilac_kindle'])]) if u)
+st = page_header('', 'Stories <em>for Kids</em>',
+    'These began as the stories I read to my own six children. Now I share them with my grandchildren, and with anyone else’s.',
+    photo='books')
+st += paper(
+    section('Children’s novel · ages 8–13', 'Lilac and the Witch of Trollham', f'''<div class="fiction">
+<article class="novel kids">{cover(LINKS['lilac'], 'cover-lilac.jpg', 'Lilac and the Witch of Trollham')}<div><div class="meta">Paperback, hardcover, and Kindle · 2026</div><p>{LILAC_BLURB}</p><div class="kid-btns">{lilac_btns}</div></div></article>
+</div>
+<div class="guide">
+  <div class="label">For parents, teachers, and therapists</div>
+  <h3>Parent &amp; Counselor Discussion Guide</h3>
+  <p>Six discussion questions, with notes on what to listen for, and a ten-minute activity to do together.</p>
+  <a class="btn small primary" href="Lilac_Discussion_Guide.pdf" download>Download the guide (PDF)</a>
+  <p class="guide-note">Therapists and counselors: <a href="contact.html">contact me for a free copy</a> of the book.</p>
+'''))
+st += '<section class="band projects-band"><div class="wrap"><div class="label">Read aloud, free</div><div class="prows">' + prow(TILE('zevtime.jpg'), 'Podcast', 'Zevtime Stories', 'Spotify · bedtime stories',
+    'The bedtime stories I read to my kids, Oz, Winnie the Pooh, Alice in Wonderland, and other classics, now read aloud for my grandchildren and for anyone else’s. Free to listen.',
+    'Listen on Spotify', LINKS['zevtime']) + '</div></div></section>'
+st += paper(section('', 'Coming next','<div class="books">' +
+    book('', '', 'The Too-Big Angry', 'Illustrated picture book · for young children', extra='Coming soon') + '</div>'))
+pages['stories.html'] = ('Stories for Kids · Zev Farber', st)
 
 # ---------- SPEAKING ----------
 sp = page_header('Speaking', 'Lectures, courses, and <em>scholar-in-residence weekends</em>', photo='speaking',
