@@ -320,8 +320,9 @@ COLLAGE = '<div class="collage">' + ''.join([
     cl('books.html', CIMG('cover-homosexuality.jpg', 'Homosexual Relationships and Orthodox Judaism'), 67, 2, 14, 2, 2),
     cl('books.html', CIMG('cover-twowrongs.jpg', 'Two Wrongs'), 84, 5, 14, -2, 2),
     # middle row, Prisma in the center
-    cl('https://prisma.guide', CIMG('prisma-logo.png', 'Prisma'), 34, 42, 34, 0, 5, 'logo'),
-    cl(LINKS['paintedwolf'], CIMG('paintedwolf-logo.png', 'Painted Wolf'), 73, 42, 17, 0, 2, 'logo'),
+    cl('https://prisma.guide', CIMG('prisma-logo.png', 'Prisma'), 30, 42, 34, 0, 5, 'logo'),
+    cl(LINKS['paintedwolf'], CIMG('paintedwolf-logo.png', 'Painted Wolf'), 67, 43, 15, 0, 2, 'logo'),
+    cl('stories.html', CIMG('cover-lilac.jpg', 'Lilac and the Witch of Trollham'), 86, 36, 14, 2, 2),
     # bottom row
     cl('books.html', '<span>Lectorium</span>', 2, 71, 26, -1, 2, 'word', 'lectorium.jpg'),
     cl(LINKS['atlas'], '<span>HolyLand Historical Atlas</span>', 5, 2, 22, -1, 3, 'card atlas'),
