@@ -339,7 +339,6 @@ INTERVIEWS = {
         ('Discussing TheTorah.com', 'Host: Matthew Lynch · OnScript, segment 59:49–1:08:10 · December 5, 2017', 'https://onscript.study/podcast-player/721/special-announcement-short-interview-mix.mp3#t=3589'),
         ('Is Believing in the Multiple Authorship of the Torah Kosher?', 'Host: Mottle Wolfe · The Mottle Wolfe Show · October 19, 2017', ''),
         ('Who Wrote the Bible? Does It Matter?', 'Host: Mottle Wolfe · The Voice of Israel: The Mottle Wolfe Show · August 14, 2015', 'https://soundcloud.com/rebmottle/who-wrote-the-bible-does-it-matter'),
-        ('David, Saul, and Sin', 'NEH and SBL · April 2010', 'https://www.bibleodyssey.org/video-gallery/david-saul-and-sin/'),
     ],
     'israel': [
         ('On the Jewish vote in the United States', 'Host: Alex Tseitlin · באים אל הפרופסורים · 2026', 'https://www.youtube.com/watch?v=oG7CppWg6cA'),
@@ -350,12 +349,10 @@ INTERVIEWS = {
         ("Discussing Israel's Deportation of Eritrean Refugees", 'Host: Jeff Smith · i24NEWS Daily Dose, segment 1:22:39–1:26:20 · January 23, 2018', 'https://www.dailymotion.com/video/x6dkhmy?start=4959'),
     ],
     'religion': [
-        ('Faith', 'Host: Yael Valier · Theater and Theology, following the performance of Miracle on South Division Street · Jerusalem Theater · January 24, 2024', ''),
         ('Towards a Religion Without Dogma', 'Host: Levi Brackman · Truths: Jewish Wisdom for Today · June 22, 2023', 'https://www.youtube.com/watch?v=U63VXCzy8cc'),
     ],
     'halakha': [
         ('Halakhic Realities: Collected Essays on Organ Donation', 'Host: Gilad Halpern · The Tel Aviv Review Podcast · January 13, 2017', 'https://tlv1.fm/the-tel-aviv-review/2017/01/13/a-different-kind-of-tzedakah-organ-donation-in-jewish-law/'),
-        ('Sacred Sperm: Discussion Following the Film', 'Moderator: Don Seeman, with Rabbi Zalman Lipskier and Rabbi Brian Glusman · Atlanta Jewish Film Festival · February 15, 2015', 'https://www.youtube.com/watch?v=ldjCfAUXDvU'),
     ],
 }
 def interview_li(t, d, u):
@@ -392,7 +389,6 @@ b += paper(
     section('', 'Joshua &amp; Judges', render_list(parse('joshua-judges'))),
     section('', 'The Festivals', render_list(parse('holidays'))),
     section('', 'Torah, history, and belief', render_list(parse('theology'))),
-    section('Talks', 'Lectures and recorded talks', '<ul class="arch">' + interview_li('Can the Torah Be a Moral Authority in Modern Times?', "Sponsored by Uri L'Tzedek · Facebook Live · December 10, 2026", 'https://www.facebook.com/uriltzedek/videos/1440819444744436') + '</ul>'),
     interviews('bible'),
     section('Education', 'Teaching Torah with the scholarship in view', render_list(parse('education'))),
     section('Academic', 'Articles, chapters, edited volumes, and reference works', render_list(parse('academic-bible')), '<p>Peer-reviewed articles and book chapters, two journal volumes I edited, and entries in reference works. Items without a link are in print only.</p>'),
@@ -543,6 +539,15 @@ st += paper(section('', 'Coming next','<div class="books">' +
     book('', '', 'The Too-Big Angry', 'Illustrated picture book · for young children', extra='Coming soon') + '</div>'))
 pages['stories.html'] = ('Stories for Kids · Zev Farber', st)
 
+# Past talks, for the Speaking page: (title, details line, link or '' for none). Newest first.
+TALKS = [
+    ('Can the Torah Be a Moral Authority in Modern Times?', "Sponsored by Uri L'Tzedek · Facebook Live · December 10, 2026", 'https://www.facebook.com/uriltzedek/videos/1440819444744436'),
+    ('Faith', 'Host: Yael Valier · Theater and Theology, following the performance of Miracle on South Division Street · Jerusalem Theater · January 24, 2024', ''),
+    ('Can Biblical Criticism Be Integrated into Traditional Jewish Studies and Should It Be?', 'Keynote lecture · Hungarian Hebrew Studies Conference (Schweitzer Lectures 2020), Jewish Theological Seminary – University of Jewish Studies, Budapest · February 5, 2020', 'https://mhk.elte.hu/2020/?a=dl&l=en'),
+    ('Sacred Sperm: Discussion Following the Film', 'Moderator: Don Seeman, with Rabbi Zalman Lipskier and Rabbi Brian Glusman · Atlanta Jewish Film Festival · February 15, 2015', 'https://www.youtube.com/watch?v=ldjCfAUXDvU'),
+    ('David, Saul, and Sin', 'NEH and SBL · April 2010', 'https://www.bibleodyssey.org/video-gallery/david-saul-and-sin/'),
+]
+
 # ---------- SPEAKING ----------
 sp = page_header('Speaking', 'Lectures, courses, and <em>scholar-in-residence weekends</em>', photo='speaking',
     box='<figure class="side-img"><img src="img/speaking-talk.jpg" alt="Zev Farber speaking at a conference"><figcaption>Keynote lecture, "<a href="https://mhk.elte.hu/2020/?a=dl&amp;l=en">Can Biblical Criticism Be Integrated into Traditional Jewish Studies and Should It Be?</a>", Hungarian Hebrew Studies Conference (Schweitzer Lectures 2020), Jewish Theological Seminary – University of Jewish Studies, Budapest, 5 February 2020.<br><a href="https://epa.oszk.hu/03100/03161/00023/pdf/EPA03161_vallastudomanyi_szemle_2020_2_121-126.pdf">Conference report (<span lang="hu">Vallástudományi Szemle</span>)</a></figcaption></figure>')
@@ -555,6 +560,7 @@ sp += paper(
   <div class="topic"><h3>Halakha and homosexuality</h3><p>The biblical and rabbinic sources, the Orthodox community's responses over the past forty years, and the halakhic category of <em>ʾônēs</em> (duress). Based on my book <em>Homosexual Relationships and Orthodox Judaism</em> (2026).</p></div>
   <div class="topic"><h3>Anything in the archives</h3><p>I also lecture on any subject I have written about: see the <a href="bible.html">Bible</a>, <a href="halakha.html">halakha</a>, and <a href="religion.html">religion</a> pages.</p></div>
 </div>'''),
+    section('Talks', 'Past lectures and talks', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in TALKS) + '</ul>'),
     '''<section class="block contact"><div class="wrap">
   <div><div class="label">Inquiries</div><h2 class="h2">About an event</h2><p class="muted">If you are planning a program, a note with the date, place, and audience is enough to start. Talks can be shaped to the room. A one-page bio, a print-quality photo, and a short introduction for the host are available on request.</p></div>
   <form name="speaking" method="POST" action="''' + FORMSPREE + '''">
