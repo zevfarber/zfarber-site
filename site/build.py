@@ -543,6 +543,7 @@ pages['stories.html'] = ('Stories for Kids · Zev Farber', st)
 TALKS = [
     ('Can the Torah Be a Moral Authority in Modern Times?', "Sponsored by Uri L'Tzedek · Facebook Live · December 10, 2026", 'https://www.facebook.com/uriltzedek/videos/1440819444744436'),
     ('Faith', 'Host: Yael Valier · Theater and Theology, following the performance of Miracle on South Division Street · Jerusalem Theater · January 24, 2024', ''),
+    ('Louis Jacobs, We Have Reason to Believe: 60th Anniversary, Lecture 2', 'London · November 2017', 'https://vimeo.com/242470541'),
     ('Can Biblical Criticism Be Integrated into Traditional Jewish Studies and Should It Be?', 'Keynote lecture · Hungarian Hebrew Studies Conference (Schweitzer Lectures 2020), Jewish Theological Seminary – University of Jewish Studies, Budapest · February 5, 2020', 'https://mhk.elte.hu/2020/?a=dl&l=en'),
     ('Sacred Sperm: Discussion Following the Film', 'Moderator: Don Seeman, with Rabbi Zalman Lipskier and Rabbi Brian Glusman · Atlanta Jewish Film Festival · February 15, 2015', 'https://www.youtube.com/watch?v=ldjCfAUXDvU'),
     ('David, Saul, and Sin', 'NEH and SBL · April 2010', 'https://www.bibleodyssey.org/video-gallery/david-saul-and-sin/'),
