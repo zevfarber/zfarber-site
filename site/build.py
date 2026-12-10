@@ -333,7 +333,6 @@ COLLAGE = '<div class="collage">' + ''.join([
 # Interviews, grouped by the topic page they appear on: (title, details line, link or '' for none). Newest first.
 INTERVIEWS = {
     'bible': [
-        ('Can the Torah Be a Moral Authority in Modern Times?', "Uri L'Tzedek, Facebook Live · December 10, 2026", 'https://www.facebook.com/uriltzedek/videos/1440819444744436'),
         ('King Saul vs King David: Who Really Founded Ancient Israel?', 'Host: Alex Tseitlin · Kedem · November 19, 2025', 'https://www.youtube.com/watch?v=XoZzuE-WQdM'),
         ("Jews Mark a Subdued Tisha B'Av Under Pandemic", 'i24NEWS English, Headlines · July 30, 2020', ''),
         ('A Godly Bible Filled with Errors?', 'Host: Misha Clebaner · Raising Holy Sparks Podcast, Episode 31 · July 12, 2019', 'https://mishaclebaner.com/2019/07/12/episode31/'),
@@ -393,6 +392,7 @@ b += paper(
     section('', 'Joshua &amp; Judges', render_list(parse('joshua-judges'))),
     section('', 'The Festivals', render_list(parse('holidays'))),
     section('', 'Torah, history, and belief', render_list(parse('theology'))),
+    section('Talks', 'Lectures and recorded talks', '<ul class="arch">' + interview_li('Can the Torah Be a Moral Authority in Modern Times?', "Sponsored by Uri L'Tzedek · Facebook Live · December 10, 2026", 'https://www.facebook.com/uriltzedek/videos/1440819444744436') + '</ul>'),
     interviews('bible'),
     section('Education', 'Teaching Torah with the scholarship in view', render_list(parse('education'))),
     section('Academic', 'Articles, chapters, edited volumes, and reference works', render_list(parse('academic-bible')), '<p>Peer-reviewed articles and book chapters, two journal volumes I edited, and entries in reference works. Items without a link are in print only.</p>'),
