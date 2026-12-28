@@ -40,7 +40,7 @@ LINKS = {
     'two_wrongs': 'https://www.amazon.com/dp/B0BFJDSZH5',
     'doing': 'https://www.amazon.com/dp/B0CQW157D3',
     'airplane': 'https://www.amazon.com/dp/B0DFMWHQ78',
-    'udemy': 'https://www.udemy.com/course/developmental-editing/',
+    'udemy': 'https://www.udemy.com/course/developmental-editing/?referralCode=61AB6E600E163F13BB5E',
     'lectorium': 'https://zevfarber.github.io/Lectorium/',
     'paintedwolf': 'https://paintedwolfpub.com/',
     'zevtime': 'https://open.spotify.com/show/6oFNoVtmnxMtt45odiofsA',
