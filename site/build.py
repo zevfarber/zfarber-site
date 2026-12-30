@@ -541,7 +541,8 @@ hu += paper(
         f'<a class="tale" href="{LINKS["humor"]}/p/{slug}" title="{esc(t)}"><img src="img/{img}" alt=""><h3>{esc(t)}</h3><p>{esc(q)}</p></a>'
         for t, slug, img, q in HUMOR_STORIES) + '</div>', f'<p><a href="{LINKS["humor"]}">All the stories →</a></p>'),
     section('', 'More humor', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in HUMOR_MORE) + '</ul>'),
-    section('', 'Satire', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in SATIRE) + '</ul>'))
+    section('', 'Political satire', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in SATIRE if 'TheTorah.com' not in t[1]) + '</ul>'),
+    section('', 'Satire at TheTorah.com', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in SATIRE if 'TheTorah.com' in t[1]) + '</ul>'))
 hu += actions('Next', 'Get the stories by email', ('Subscribe on Substack', LINKS['humor'] + '/subscribe'), [('Fiction', 'fiction.html'), ('Stories for kids', 'stories.html')])
 pages['humor.html'] = ('Humor · Zev Farber', hu)
 
