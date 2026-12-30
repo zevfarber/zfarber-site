@@ -336,11 +336,17 @@ footer a:hover{color:var(--white)}
 .guide p{margin:0 0 14px}
 .guide .guide-note{margin:16px 0 0;font-size:16px}
 .guide .guide-note a{text-decoration:underline}
+/* ---- humor: story cards ---- */
+.tales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}
+.tale img{width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--rule)}
+.tale h3{font-size:26px;margin:16px 0 8px}
+.tale p{margin:0;color:var(--ink-2);font-size:17px}
+.tale:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 </head>
 <body>
 <div class="site">
-<nav><div class="wrap"><a class="brand" href="index.html">Zev I. Farber</a><div class="menu"><a href="about.html">About</a><a href="religion.html">Religion</a><a href="bible.html">Bible</a><a href="halakha.html">Halakha</a><a href="israel.html">Israel</a><a href="fiction.html">Fiction</a><a href="stories.html">For Kids</a><a class="menu-cta" href="contact.html" aria-current="page">Contact</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="index.html">Zev I. Farber</a><div class="menu"><a href="about.html">About</a><a href="religion.html">Religion</a><a href="bible.html">Bible</a><a href="halakha.html">Halakha</a><a href="israel.html">Israel</a><a href="fiction.html">Fiction</a><a href="humor.html">Humor</a><a href="stories.html">For Kids</a><a class="menu-cta" href="contact.html" aria-current="page">Contact</a></div></div></nav>
 <header class="phead"><div class="phead-text"><div class="phead-bottom"><div class="label">Contact</div><h1>Write <em>to me</em></h1></div></div><div class="phead-photo" style="--crop-y:11%"><img src="img/contact.jpg" alt=""></div></header><div class="paper"><section class="block contact"><div class="wrap">
   <div>
     <div class="ways"><h3><a href="speaking.html">Speaking</a></h3><p class="muted">Lectures, courses, and scholar-in-residence weekends, in person or online. A note with the date, place, and audience is enough to start.</p><a class="more" href="speaking.html">Topics and details →</a></div>

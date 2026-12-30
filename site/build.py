@@ -14,7 +14,7 @@ with open(os.path.join(ROOT, 'style.css'), encoding='utf-8') as f:
     CSS = f.read()
 
 NAV = [('about.html', 'About'), ('religion.html', 'Religion'), ('bible.html', 'Bible'), ('halakha.html', 'Halakha'),
-       ('israel.html', 'Israel'), ('fiction.html', 'Fiction'), ('stories.html', 'For Kids')]
+       ('israel.html', 'Israel'), ('fiction.html', 'Fiction'), ('humor.html', 'Humor'), ('stories.html', 'For Kids')]
 
 SOCIAL = [('LinkedIn', 'https://il.linkedin.com/in/zev-farber-3a9a586b'),
           ('Facebook', 'https://www.facebook.com/Zev.Israel.Farber/'),
@@ -44,6 +44,7 @@ LINKS = {
     'lectorium': 'https://zevfarber.github.io/Lectorium/',
     'paintedwolf': 'https://paintedwolfpub.com/',
     'zevtime': 'https://open.spotify.com/show/6oFNoVtmnxMtt45odiofsA',
+    'humor': 'https://itseemedsimpleenough.substack.com',
     'beyond': 'https://seekprophecy.substack.com/p/beyond-orthodoxy',
     'homosexuality': 'https://www.amazon.com/dp/B0HLL5H786',
 }
@@ -56,6 +57,7 @@ DESCS = {
     'israel.html': "Zev Farber's commentary on Israel at the Times of Israel, 2011 to the present.",
     'religion.html': 'Zev Farber on religion in general: synergistic religion, Prisma, and the YouTube channel.',
     'fiction.html': 'Novels and stories by Z. I. Farber.',
+    'humor.html': 'Humor by Zev Farber: true stories of travel, parenting, and home repair gone spectacularly sideways, and satire from the Times of Israel.',
     'stories.html': 'Stories for kids by Zev Farber: Lilac and the Witch of Trollham, a discussion guide for parents and counselors, and Zevtime Stories read aloud.',
     'books.html': 'Books by Zev I. Farber and Z. I. Farber, a course on editing, and Lectorium.',
     'speaking.html': 'Lectures, courses, and scholar-in-residence weekends with Rabbi Dr. Zev Farber.',
@@ -513,6 +515,30 @@ bk += paper(
         f'<article class="book"><span class="cover tile pw" style="background-image:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 45%,rgba(20,22,30,.25) 100%),url(img/lectorium.jpg)"><small>App · in beta</small>Lectorium</span><div><h3>Lectorium</h3><div class="meta">Reading app · in beta</div><p>Read the world\'s classic myths, stories, and wisdom texts in their original languages, with the apparatus carrying whatever the reader cannot yet.</p></div></article>' +
         f'<article class="book"><a class="cover tile pw" href="{LINKS["paintedwolf"]}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),url(img/paintedwolf.jpg)"><small>Publisher</small>Painted Wolf</a><div><h3><a href="{LINKS["paintedwolf"]}">Painted Wolf Adventure Classics</a></h3><div class="meta">Painted Wolf · publisher</div><p>Complete works of classic adventure authors, with comprehensive author bio and survey of works, reprinted with easy-to-read modern formatting, beginning with H. Rider Haggard.</p><a class="btn small" href="{LINKS["paintedwolf"]}">Browse the series</a></div></article>' + '</div>'))
 pages['books.html'] = ('Books · Zev Farber', bk)
+
+# ---------- HUMOR ----------
+# Substack stories, newest first: (title, slug, image in site/img, a line quoted from the story). Quotes are Zev's words, verbatim.
+HUMOR_STORIES = [
+    ('Itamar and the Lost Keys', 'itamar-and-the-lost-keys', 'humor-keys.jpg', '“I can’t find my car keys. My car is stuck here. Any ideas?”'),
+    ('Cancelled but not Cancelled Enough', 'cancelled-but-not-cancelled-enough', 'humor-cancelled.jpg', 'So when, I ask, do they have room on a Boston flight? She says: “It looks like never?”'),
+]
+# Satire, newest first: (title, details line, link). These also stay on the Israel page.
+SATIRE = [
+    ('When Ancient Inhabitants Return', 'Times of Israel · August 31, 2026', 'https://blogs.timesofisrael.com/when-ancient-inhabitants-return/'),
+    ('The Criminal Underbelly of Free Newspaper Distribution', 'Times of Israel · April 27, 2025', 'https://blogs.timesofisrael.com/the-criminal-underbelly-of-free-newspaper-distribution/'),
+    ('Standing Up to Big Pita in the Holy Land', 'Times of Israel · May 16, 2023', 'https://blogs.timesofisrael.com/standing-up-to-big-pita-in-the-holy-land/'),
+    ('A Conversation I Overheard on the Judicial Overhaul', 'Times of Israel · February 13, 2023', 'https://blogs.timesofisrael.com/a-conversation-i-overheard-on-the-judicial-overhaul/'),
+    ('You Do Not Vote Yair Lapid? A Poem about Change', 'Times of Israel · March 7, 2021', 'https://blogs.timesofisrael.com/you-do-not-vote-yair-lapid-a-poem-about-change/'),
+    ('Smotrich for Education Minister – and 4 Other Jokes', 'Times of Israel · 2019', 'https://blogs.timesofisrael.com/ministry-positions-for-the-hard-right-my-top-5-picks/'),
+]
+hu = page_header('', 'Humor', 'True stories of travel, parenting, and home repair gone spectacularly sideways.', photo='contact')
+hu += paper(
+    section('On Substack', 'It Seemed Simple Enough at the Time', '<div class="tales">' + ''.join(
+        f'<a class="tale" href="{LINKS["humor"]}/p/{slug}" title="{esc(t)}"><img src="img/{img}" alt=""><h3>{esc(t)}</h3><p>{esc(q)}</p></a>'
+        for t, slug, img, q in HUMOR_STORIES) + '</div>', f'<p><a href="{LINKS["humor"]}">All the stories →</a></p>'),
+    section('', 'Satire', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in SATIRE) + '</ul>'))
+hu += actions('Next', 'Get the stories by email', ('Subscribe on Substack', LINKS['humor'] + '/subscribe'), [('Fiction', 'fiction.html'), ('Stories for kids', 'stories.html')])
+pages['humor.html'] = ('Humor · Zev Farber', hu)
 
 # ---------- STORIES FOR KIDS ----------
 LILAC_BLURB = 'A children’s fantasy adventure. On the morning of her tenth birthday, Lilac learns that her parents are getting divorced. Her hurt and fury open a portal to Trollham, where once every sixty years, on Witch-Choosing Day, the angriest human child is summoned to duel the dreaded Witch of Trollham. On her way to the Troll King’s castle, Lilac befriends the round, rolling Oog, a sharp-toothed flying caiman, and a beautiful pyxie who sings and dances. Lilac has until sundown to defeat the Witch and force the Troll King to send her back to Earth. If she fails, she’ll be trapped in Trollham forever.'
