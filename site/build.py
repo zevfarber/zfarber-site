@@ -527,13 +527,15 @@ HUMOR_MORE = [
     ('The Criminal Underbelly of Free Newspaper Distribution', 'Times of Israel · April 27, 2025', 'https://blogs.timesofisrael.com/the-criminal-underbelly-of-free-newspaper-distribution/'),
     ('Standing Up to Big Pita in the Holy Land', 'Times of Israel · May 16, 2023', 'https://blogs.timesofisrael.com/standing-up-to-big-pita-in-the-holy-land/'),
 ]
-SATIRE = [
+POLITICAL_SATIRE = [
     ('When Ancient Inhabitants Return', 'Times of Israel · August 31, 2026', 'https://blogs.timesofisrael.com/when-ancient-inhabitants-return/'),
-    ('Dovid Steinberg’s Ultra-Orthodox Agenda', 'TheTorah.com · March 15, 2024', 'https://www.thetorah.com/article/dovid-steinbergs-ultra-orthodox-agenda'),
-    ('“America Scroll” Unearthed Beneath the Lincoln Memorial', 'TheTorah.com · February 27, 2023', 'https://www.thetorah.com/article/america-scroll-unearthed-beneath-the-lincoln-memorial'),
     ('A Conversation I Overheard on the Judicial Overhaul', 'Times of Israel · February 13, 2023', 'https://blogs.timesofisrael.com/a-conversation-i-overheard-on-the-judicial-overhaul/'),
     ('You Do Not Vote Yair Lapid? A Poem about Change', 'Times of Israel · March 7, 2021', 'https://blogs.timesofisrael.com/you-do-not-vote-yair-lapid-a-poem-about-change/'),
     ('Smotrich for Education Minister – and 4 Other Jokes', 'Times of Israel · 2019', 'https://blogs.timesofisrael.com/ministry-positions-for-the-hard-right-my-top-5-picks/'),
+]
+RELIGIOUS_SATIRE = [
+    ('Dovid Steinberg’s Ultra-Orthodox Agenda', 'TheTorah.com · March 15, 2024', 'https://www.thetorah.com/article/dovid-steinbergs-ultra-orthodox-agenda'),
+    ('“America Scroll” Unearthed Beneath the Lincoln Memorial', 'TheTorah.com · February 27, 2023', 'https://www.thetorah.com/article/america-scroll-unearthed-beneath-the-lincoln-memorial'),
 ]
 hu = page_header('', 'Humor', 'True stories of travel, parenting, and home repair gone spectacularly sideways.', photo='contact')
 hu += paper(
@@ -541,8 +543,8 @@ hu += paper(
         f'<a class="tale" href="{LINKS["humor"]}/p/{slug}" title="{esc(t)}"><img src="img/{img}" alt=""><h3>{esc(t)}</h3><p>{esc(q)}</p></a>'
         for t, slug, img, q in HUMOR_STORIES) + '</div>', f'<p><a href="{LINKS["humor"]}">All the stories →</a></p>'),
     section('', 'More humor', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in HUMOR_MORE) + '</ul>'),
-    section('', 'Political satire', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in SATIRE if 'TheTorah.com' not in t[1]) + '</ul>'),
-    section('', 'Satire at TheTorah.com', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in SATIRE if 'TheTorah.com' in t[1]) + '</ul>'))
+    section('', 'Political satire', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in POLITICAL_SATIRE) + '</ul>'),
+    section('', 'Religious satire', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in RELIGIOUS_SATIRE) + '</ul>'))
 hu += actions('Next', 'Get the stories by email', ('Subscribe on Substack', LINKS['humor'] + '/subscribe'), [('Fiction', 'fiction.html'), ('Stories for kids', 'stories.html')])
 pages['humor.html'] = ('Humor · Zev Farber', hu)
 
