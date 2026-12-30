@@ -57,7 +57,7 @@ DESCS = {
     'israel.html': "Zev Farber's commentary on Israel at the Times of Israel, 2011 to the present.",
     'religion.html': 'Zev Farber on religion in general: synergistic religion, Prisma, and the YouTube channel.',
     'fiction.html': 'Novels and stories by Z. I. Farber.',
-    'humor.html': 'Humor by Zev Farber: true stories of travel, parenting, and home repair gone spectacularly sideways, and satire from the Times of Israel.',
+    'humor.html': 'Humor by Zev Farber: true stories of travel, parenting, and home repair gone spectacularly sideways, and satire from the Times of Israel and TheTorah.com.',
     'stories.html': 'Stories for kids by Zev Farber: Lilac and the Witch of Trollham, a discussion guide for parents and counselors, and Zevtime Stories read aloud.',
     'books.html': 'Books by Zev I. Farber and Z. I. Farber, a course on editing, and Lectorium.',
     'speaking.html': 'Lectures, courses, and scholar-in-residence weekends with Rabbi Dr. Zev Farber.',
@@ -522,11 +522,13 @@ HUMOR_STORIES = [
     ('Itamar and the Lost Keys', 'itamar-and-the-lost-keys', 'humor-keys.jpg', '“I can’t find my car keys. My car is stuck here. Any ideas?”'),
     ('Cancelled but not Cancelled Enough', 'cancelled-but-not-cancelled-enough', 'humor-cancelled.jpg', 'So when, I ask, do they have room on a Boston flight? She says: “It looks like never?”'),
 ]
-# Satire, newest first: (title, details line, link). These also stay on the Israel page.
+# Satire, newest first: (title, details line, link). The Times of Israel pieces also stay on the Israel page. Signed work only: no pseudonymous Purim pieces.
 SATIRE = [
     ('When Ancient Inhabitants Return', 'Times of Israel · August 31, 2026', 'https://blogs.timesofisrael.com/when-ancient-inhabitants-return/'),
     ('The Criminal Underbelly of Free Newspaper Distribution', 'Times of Israel · April 27, 2025', 'https://blogs.timesofisrael.com/the-criminal-underbelly-of-free-newspaper-distribution/'),
+    ('Dovid Steinberg’s Ultra-Orthodox Agenda', 'TheTorah.com · March 15, 2024', 'https://www.thetorah.com/article/dovid-steinbergs-ultra-orthodox-agenda'),
     ('Standing Up to Big Pita in the Holy Land', 'Times of Israel · May 16, 2023', 'https://blogs.timesofisrael.com/standing-up-to-big-pita-in-the-holy-land/'),
+    ('“America Scroll” Unearthed Beneath the Lincoln Memorial', 'TheTorah.com · February 27, 2023', 'https://www.thetorah.com/article/america-scroll-unearthed-beneath-the-lincoln-memorial'),
     ('A Conversation I Overheard on the Judicial Overhaul', 'Times of Israel · February 13, 2023', 'https://blogs.timesofisrael.com/a-conversation-i-overheard-on-the-judicial-overhaul/'),
     ('You Do Not Vote Yair Lapid? A Poem about Change', 'Times of Israel · March 7, 2021', 'https://blogs.timesofisrael.com/you-do-not-vote-yair-lapid-a-poem-about-change/'),
     ('Smotrich for Education Minister – and 4 Other Jokes', 'Times of Israel · 2019', 'https://blogs.timesofisrael.com/ministry-positions-for-the-hard-right-my-top-5-picks/'),
