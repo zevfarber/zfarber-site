@@ -522,12 +522,14 @@ HUMOR_STORIES = [
     ('Itamar and the Lost Keys', 'itamar-and-the-lost-keys', 'humor-keys.jpg', '“I can’t find my car keys. My car is stuck here. Any ideas?”'),
     ('Cancelled but not Cancelled Enough', 'cancelled-but-not-cancelled-enough', 'humor-cancelled.jpg', 'So when, I ask, do they have room on a Boston flight? She says: “It looks like never?”'),
 ]
-# Satire, newest first: (title, details line, link). The Times of Israel pieces also stay on the Israel page. Signed work only: no pseudonymous Purim pieces.
+# Humor and satire published elsewhere, newest first: (title, details line, link). The Times of Israel pieces also stay on the Israel page.
+HUMOR_MORE = [
+    ('The Criminal Underbelly of Free Newspaper Distribution', 'Times of Israel · April 27, 2025', 'https://blogs.timesofisrael.com/the-criminal-underbelly-of-free-newspaper-distribution/'),
+    ('Standing Up to Big Pita in the Holy Land', 'Times of Israel · May 16, 2023', 'https://blogs.timesofisrael.com/standing-up-to-big-pita-in-the-holy-land/'),
+]
 SATIRE = [
     ('When Ancient Inhabitants Return', 'Times of Israel · August 31, 2026', 'https://blogs.timesofisrael.com/when-ancient-inhabitants-return/'),
-    ('The Criminal Underbelly of Free Newspaper Distribution', 'Times of Israel · April 27, 2025', 'https://blogs.timesofisrael.com/the-criminal-underbelly-of-free-newspaper-distribution/'),
     ('Dovid Steinberg’s Ultra-Orthodox Agenda', 'TheTorah.com · March 15, 2024', 'https://www.thetorah.com/article/dovid-steinbergs-ultra-orthodox-agenda'),
-    ('Standing Up to Big Pita in the Holy Land', 'Times of Israel · May 16, 2023', 'https://blogs.timesofisrael.com/standing-up-to-big-pita-in-the-holy-land/'),
     ('“America Scroll” Unearthed Beneath the Lincoln Memorial', 'TheTorah.com · February 27, 2023', 'https://www.thetorah.com/article/america-scroll-unearthed-beneath-the-lincoln-memorial'),
     ('A Conversation I Overheard on the Judicial Overhaul', 'Times of Israel · February 13, 2023', 'https://blogs.timesofisrael.com/a-conversation-i-overheard-on-the-judicial-overhaul/'),
     ('You Do Not Vote Yair Lapid? A Poem about Change', 'Times of Israel · March 7, 2021', 'https://blogs.timesofisrael.com/you-do-not-vote-yair-lapid-a-poem-about-change/'),
@@ -538,6 +540,7 @@ hu += paper(
     section('On Substack', 'It Seemed Simple Enough at the Time', '<div class="tales">' + ''.join(
         f'<a class="tale" href="{LINKS["humor"]}/p/{slug}" title="{esc(t)}"><img src="img/{img}" alt=""><h3>{esc(t)}</h3><p>{esc(q)}</p></a>'
         for t, slug, img, q in HUMOR_STORIES) + '</div>', f'<p><a href="{LINKS["humor"]}">All the stories →</a></p>'),
+    section('', 'More humor', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in HUMOR_MORE) + '</ul>'),
     section('', 'Satire', '<ul class="arch cols">' + ''.join(interview_li(*t) for t in SATIRE) + '</ul>'))
 hu += actions('Next', 'Get the stories by email', ('Subscribe on Substack', LINKS['humor'] + '/subscribe'), [('Fiction', 'fiction.html'), ('Stories for kids', 'stories.html')])
 pages['humor.html'] = ('Humor · Zev Farber', hu)
