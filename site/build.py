@@ -537,6 +537,7 @@ RELIGIOUS_SATIRE = [
     ('Dovid Steinberg’s Ultra-Orthodox Agenda', 'TheTorah.com · March 15, 2024', 'https://www.thetorah.com/article/dovid-steinbergs-ultra-orthodox-agenda'),
     ('“America Scroll” Unearthed Beneath the Lincoln Memorial', 'TheTorah.com · February 27, 2023', 'https://www.thetorah.com/article/america-scroll-unearthed-beneath-the-lincoln-memorial'),
     ('Ani Maamin: 13 Principles of Faith that Make Us Modern Orthodox', 'TheTorah.com · February 21, 2021', 'https://www.thetorah.com/article/ani-maamin-thirteen-principles-of-faith-that-make-us-orthodox'),
+    ('Open Orthodoxy to Sue Gateshead Yeshiva!', 'TheTorah.com · March 2, 2020', 'https://www.thetorah.com/article/open-orthodoxy-to-sue-gateshead-yeshiva'),
 ]
 hu = page_header('', 'Humor', 'True stories of travel, parenting, and home repair gone spectacularly sideways.', photo='contact')
 hu += paper(
